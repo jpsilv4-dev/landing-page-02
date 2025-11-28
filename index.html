@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafeteria Premium - Produtos Artesanais</title>
+  <link rel="icon" type="image/png" href="assets/favicon.ico">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #faf9f7;
+      color: #3b2a1d;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo img {
+      height: 50px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+
+    nav {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #3b2a1d;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b6f47, #d4a574);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn-contato {
+      background: linear-gradient(135deg, #8b6f47 0%, #a0825a 100%);
+      color: white !important;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(139, 111, 71, 0.3);
+    }
+
+    .btn-contato:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(139, 111, 71, 0.4);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(245, 237, 229, 0.85) 0%, rgba(237, 229, 221, 0.5) 100%), url('assets/capa.jpg') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -200px;
+      right: -200px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 111, 71, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -150px;
+      left: -150px;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(20px);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 600px;
+      padding: 2rem;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #a0825a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #3b2a1d;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #8b6f47 0%, #a0825a 100%);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(139, 111, 71, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(139, 111, 71, 0.4);
+    }
+
+    /* PORQUE NOS ESCOLHER */
+    .porque {
+      padding: 6rem 5%;
+      text-align: center;
+      background: #faf9f7;
+    }
+
+    .porque h2 {
+      font-size: 2.8rem;
+      color: #3b2a1d;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      font-size: 1.05rem;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(139, 111, 71, 0.15);
+    }
+
+    .card-img-wrapper {
+      height: 250px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5ede5, #ede5dd);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: #3b2a1d;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: #999;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* CARDÁPIO */
+    .cardapio {
+      padding: 6rem 5%;
+      background: linear-gradient(180deg, #faf9f7 0%, #f5ede5 100%);
+    }
+
+    .cardapio h2 {
+      margin: 3rem 0 2.5rem;
+      text-align: center;
+      color: #3b2a1d;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+
+    .cardapio h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .menu-section {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .item {
+      background: white;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border-left: 4px solid transparent;
+    }
+
+    .item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 25px rgba(139, 111, 71, 0.15);
+      border-left-color: #d4a574;
+    }
+
+    .item img {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item h3 {
+      color: #3b2a1d;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .item p {
+      color: #999;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .preco {
+      font-weight: 800;
+      color: #d4a574;
+      font-size: 1.4rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* CONTATO */
+    .contato {
+      text-align: center;
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, #3b2a1d 0%, #5a4535 100%);
+      color: white;
+    }
+
+    .contato h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .contato>p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .icons img {
+      width: 50px;
+      height: 50px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .icons a:hover img {
+      transform: scale(1.2) translateY(-5px);
+    }
+
+    .endereco {
+      margin-top: 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        gap: 1.5rem;
+      }
+
+      nav a {
+        font-size: 0.85rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .porque h2,
+      .cardapio h2,
+      .contato h2 {
+        font-size: 2rem;
+      }
+
+      .item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .item img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .preco {
+        margin: 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 0.8rem;
+        width: 100%;
+      }
+
+      .logo img {
+        height: 40px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-content h4 {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="assets/logo.png" alt="Cafeteria Logo">
+    </div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#porque">Por que nos escolher</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#contato" class="btn-contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h4>✨ Produtos Artesanais</h4>
+      <h1>Feitos com Fermentação Natural</h1>
+      <p>Cada produto é preparado com tempo, amor e os melhores ingredientes selecionados para você</p>
+      <a href="#cardapio" class="btn">Conheça Nosso Cardápio</a>
+    </div>
+  </section>
+
+  <section class="porque" id="porque">
+    <h2>Por que nos escolher?</h2>
+    <p class="subtitle">
+      Nossos produtos são feitos com fermentação natural, tempo, amor e carinho, sempre selecionando os melhores
+      ingredientes.
+    </p>
+    <p class="subtitle">
+      Todos os itens são frescos e preparados na hora durante todos os dias de atendimento.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="assets/croassaint.jpg" alt="Lanche de Croissant">
+        </div>
+        <div class="card-content">
+          <h3>🥐 Lanches de Croissant</h3>
+          <p>Croissant quentinho com rúcula fresca, ovos mexidos e bacon crocante</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="assets/pingado.jpg" alt="Café Gelado">
+        </div>
+        <div class="card-content">
+          <h3>☕ Café Gelado</h3>
+          <p>Café coado na hora, leite cremoso e muito gelo refrescante</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="assets/bolo.jpg" alt="Bolo de Chocolate">
+        </div>
+        <div class="card-content">
+          <h3>🍫 Bolo de Chocolate</h3>
+          <p>Chocolate intenso com cobertura e recheio de brigadeiro irresistível</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cardapio" id="cardapio">
+    <div class="menu-section">
+      <h2>🥖 Cardápio de Salgados</h2>
+
+      <div class="item">
+        <img src="assets/croassaint.jpg" alt="Lanche de Croissant">
+        <div class="item-info">
+          <h3>Lanches de Croissant</h3>
+          <p>Pão de croissant quentinho, rúcula fresca, ovos mexidos e bacon crocante</p>
+        </div>
+        <span class="preco">R$ 28,00</span>
+      </div>
+
+      <div class="item">
+        <img src="assets/pao-de-qjo.jpg" alt="Pão de Queijo">
+        <div class="item-info">
+          <h3>Pão de Queijo</h3>
+          <p>Tradicional ou recheado (calabresa, frango, catupiry, Nutella, doce de leite, goiabada)</p>
+        </div>
+        <span class="preco">R$ 3,00</span>
+      </div>
+
+      <div class="item">
+        <img src="assets/torta.jpg" alt="Quiche de Bacon">
+        <div class="item-info">
+          <h3>Quiche de Bacon</h3>
+          <p>Massa macia com recheio cremoso e sabor intenso de bacon</p>
+        </div>
+        <span class="preco">R$ 14,00</span>
+      </div>
+
+      <h2>🍰 Cardápio de Doces</h2>
+
+      <div class="item">
+        <img src="assets/bolo.jpg" alt="Bolo de Chocolate">
+        <div class="item-info">
+          <h3>Bolo de Chocolate</h3>
+          <p>Bolo moist com cobertura ganache e recheio cremoso de brigadeiro</p>
+        </div>
+        <span class="preco">R$ 17,00</span>
+      </div>
+
+      <div class="item">
+        <img src="assets/sonho.jpg" alt="Sonho">
+        <div class="item-info">
+          <h3>Sonho</h3>
+          <p>Massa fofa e recheada com creme de confeiteiro, Nutella, doce de leite ou goiabada</p>
+        </div>
+        <span class="preco">R$ 6,50</span>
+      </div>
+
+      <div class="item">
+        <img src="assets/banofe.jpg" alt="Banoffee">
+        <div class="item-info">
+          <h3>Banoffee</h3>
+          <p>Massa de bolacha maisena, bananas frescas, doce de leite, chantilly e chocolate ralado</p>
+        </div>
+        <span class="preco">R$ 15,00</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <h2>Entre em Contato</h2>
+    <p>Faça já sua encomenda para seu evento especial!</p>
+
+    <div class="icons">
+      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+        <img src="assets/facebook.png" alt="Facebook">
+      </a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+        <img src="assets/instagram.png" alt="Instagram">
+      </a>
+      <a href="https://wa.me/5543988238449?text=Olá!%20Gostaria%20de%20fazer%20uma%20encomenda%20na%20Cafeteria.%20Você%20pode%20me%20ajudar?"
+        target="_blank" rel="noopener noreferrer">
+        <img src="assets/whatsapp.png" alt="WhatsApp">
+      </a>
+      <a href="tel:+5543988238449">
+        <img src="assets/telefone.png" alt="Telefone">
+      </a>
+    </div>
+
+    <p class="endereco">📍 Rua Oswaldo Cruz, 123 - Arapongas - PR</p>
+  </section>
+
+</body>
+
+</html>
